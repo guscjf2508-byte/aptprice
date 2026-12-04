@@ -64,3 +64,10 @@ button{padding-block:5px!important;min-height:29px!important;line-height:1.25}.m
 .market-dong-selection{display:flex;align-items:center;gap:8px 12px;margin:8px 0 12px}.market-dong-selection .market-target-list{flex:1;min-width:0;margin:0}.market-dong-selection .market-dong-actions{margin:0 0 0 auto;flex-shrink:0;flex-wrap:nowrap;gap:6px}.market-dong-actions button{white-space:nowrap}@media(max-width:600px){.market-dong-selection{flex-wrap:wrap}.market-dong-selection .market-target-list{flex-basis:100%}}
 .market-type-choices{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}.market-type-choices label{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.market-type-choices input{margin:0}.market-type-choices button{white-space:nowrap}
 .market-chart-tooltip{position:fixed;z-index:1000;pointer-events:none;max-width:calc(100vw - 16px);padding:7px 10px;border-radius:7px;background:#17263d;color:#fff;box-shadow:0 4px 14px #17263d33;font-size:12px;line-height:1.45}.market-chart-tooltip strong,.market-chart-tooltip span{display:block}.market-chart-tooltip strong{margin-bottom:3px}
+#marketPanel .dong-graphics{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:780px){#marketPanel .dong-graphics{grid-template-columns:1fr}}
+#researchPanel{padding:16px}
+
+.tabs #tab-recent[hidden],.tabs #tab-compare[hidden]{display:none!important}
+
+.money-unit-toggle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.money-unit-toggle .market-segments{margin:0}.price-analysis-group{margin-top:18px}.price-analysis-group h3{margin:0 0 8px}.price-analysis-group>button{margin-top:6px}#coreViewOption[hidden]{display:none!important}

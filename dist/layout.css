@@ -1,0 +1,53 @@
+/* Layout refinements: retain the existing palette and typography. */
+main{padding:24px 28px}
+.masthead{gap:18px;margin-bottom:20px}
+.header-actions{gap:8px}
+.header-actions .privacy{font-size:.8125rem;margin-right:4px}
+.mode-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
+.mode-toolbar .mode-tabs,.mode-toolbar .property-picker{margin:0}
+.controls{margin:16px 0}
+.filter-line{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.filter-line .filter-row,.filter-line .date-row{margin:0;gap:7px}
+.filter-line .filter-buttons{gap:6px}
+.filter-line .date-row{margin-left:auto}
+.filter-line .filter-trigger{min-width:94px;max-width:185px}
+.workspace-head{display:block;padding:14px 18px 12px}
+.workspace-head .tabs{gap:7px;margin:0 0 12px}
+.workspace-settings{display:flex;align-items:center;justify-content:flex-end;gap:12px 18px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #edf0f4}
+.workspace-settings .check-label{margin:0}
+.workspace-settings .units{margin-left:auto}
+.money-unit-toggle{gap:10px;font-size:.875rem}
+.table-actions{padding:12px 18px;gap:10px}
+.table-actions .check-label{gap:6px;margin-left:5px}
+#researchPanel{padding:18px}
+.price-analysis-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.price-analysis-heading h2{margin:0;font-size:1.25rem}
+.price-period-controls{margin:0;gap:10px;align-items:center}
+.price-period-controls>span{font-size:.875rem;color:#454953}
+.price-period-controls .market-segments button{min-width:62px}
+.price-custom-period{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 14px;border:1px solid #e0e5ed;border-radius:10px;background:#f8fafc;margin-bottom:12px}
+.price-custom-period label{display:flex;align-items:center;gap:7px;font-size:.875rem}
+.price-custom-period input{min-width:145px}
+.price-custom-period .hint{margin:0}
+.price-analysis-basis{margin:8px 0;color:#626671;font-size:.875rem}
+.price-analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;margin-top:16px}
+.price-analysis-group{margin:0;padding:14px;border:1px solid #dfe5ee;border-radius:12px;background:white;min-width:0}
+.price-analysis-group h3{font-size:1rem;margin:0 0 12px}
+.price-analysis-group .report-table-frame{max-height:520px;overflow:auto;margin:0}
+.price-analysis-group .report-table th{text-align:center;position:sticky;top:0;z-index:2}
+.price-analysis-group .report-table td{height:auto;line-height:1.4;padding:8px 10px;white-space:nowrap;text-align:left}
+.price-analysis-group .report-table td.numeric{text-align:right}
+.price-analysis-group>button{margin-top:10px}
+#marketPanel .market-trend-heading{padding-top:18px;border-top:1px solid #edf0f4;gap:10px 18px}
+#marketPanel .market-trend-card .market-trend-matrix :is(th,td){height:auto;padding:7px 9px;line-height:1.35}
+@media(max-width:1150px){.price-analysis-grid{grid-template-columns:1fr}.header-actions .privacy{flex-basis:100%;text-align:right}.filter-line .date-row{margin-left:0}}
+@media(max-width:760px){main{padding:16px 12px}.masthead{align-items:flex-start;gap:14px}.header-actions{justify-content:flex-start}.header-actions .privacy{text-align:left}.workspace-head,#researchPanel{padding:12px}.workspace-settings{justify-content:flex-start;gap:10px 14px}.workspace-settings .units{margin-left:0;white-space:normal;line-height:1.5}.workspace-head .tabs{gap:6px}.price-period-controls{width:100%}.price-period-controls .market-segments{flex-wrap:wrap}.price-period-controls .market-segments button{min-width:54px;padding-inline:10px}.price-analysis-group{padding:10px}.price-custom-period{padding:10px}.price-custom-period label{width:100%}.price-custom-period input{flex:1;max-width:none}.price-custom-period>span:not(.hint){display:none}}
+
+/* Analysis navigation is a single tab strip, separate from display controls. */
+.workspace-head .tabs{display:flex;flex-wrap:nowrap;align-items:stretch;gap:0;margin:0;max-width:100%;overflow-x:auto;overflow-y:hidden;border-bottom:1px solid #dfe4ec;scrollbar-width:thin}
+.workspace-head .tabs button{flex:0 0 auto;position:relative;margin:0;border:0;border-radius:0;background:transparent;color:#626b79;box-shadow:none;padding:12px 20px;min-height:46px;font-size:.875rem;font-weight:500;line-height:1.4}
+.workspace-head .tabs button:hover:not(:disabled){background:#f5f8fc;color:#1d4e85}
+.workspace-head .tabs button[aria-selected=true]{background:transparent;color:#0066cc;font-weight:700;box-shadow:inset 0 -3px 0 #0071e3}
+.workspace-head .tabs button:focus-visible{outline-offset:-3px}
+.workspace-head .workspace-settings{border-top:0;padding-top:12px}
+@media(max-width:760px){.workspace-head .tabs button{padding:11px 14px;min-height:44px}}
