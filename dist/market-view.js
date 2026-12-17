@@ -48,16 +48,16 @@ export function bindMarket(context,copy){
  }
  const barColors=[['#152b58','#9ba6b9'],['#4e9bcf','#b3d4eb']];
  function dualBars(root,entries,cardMetrics,metrics){
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),width=Math.max(365,122+entries.length*30);
-  svg.setAttribute('viewBox','0 0 '+width+' 190');svg.setAttribute('role','img');svg.setAttribute('aria-label','지역별 '+cardMetrics.map(([,title])=>metricParts(title)[0]).join(' 및 ')+', 좌우 축 사용');
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),width=Math.max(480,122+entries.length*42);
+  svg.setAttribute('viewBox','0 0 '+width+' 240');svg.setAttribute('role','img');svg.setAttribute('aria-label','지역별 '+cardMetrics.map(([,title])=>metricParts(title)[0]).join(' 및 ')+', 좌우 축 사용');
   const add=(tag,attrs,label,parent=svg)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(label!=null)el.textContent=label;parent.append(el);return el;};
   const left=49,right=width-65,top=28,bottom=139,step=(right-left)/entries.length;
-  const axes=cardMetrics.map(([key,title])=>{const [name,unit]=metricParts(title);return {key,label:name.replace(/^평균 /,'')+(unit?' · '+unit:''),...M.barAxis(Math.max(0,...entries.map(r=>r[key]||0)))};});
+  const axes=cardMetrics.map(([key,title])=>{const [name,unit]=metricParts(title);return {key,label:name.replace(/^평균 /,'')+(unit?' · '+unit:''),...M.barAxis(Math.max(0,...entries.map(r=>r[key]||0))*1.04)};});
   for(let i=0;i<axes[0].ticks.length;i++){const y=bottom-(bottom-top)*axes[0].ticks[i]/axes[0].max;add('line',{x1:left,x2:right,y1:y,y2:y,stroke:'#d8e1ec'});axes.forEach((a,j)=>add('text',{x:j?right+5:left-5,y:y+3,'text-anchor':j?'start':'end','font-size':10},formatMetric(a.key,a.ticks[i])));}
   axes.forEach((a,j)=>add('text',{x:j?width-4:4,y:13,'text-anchor':j?'end':'start','font-size':11,fill:'#324762'},a.label));
-  entries.forEach((r,i)=>{const x=left+(i+.5)*step;add('text',{x,y:151,transform:'rotate(-48 '+x+' 151)','text-anchor':'end','font-size':10},i?r.period:r.period.split(' ').at(-1));axes.forEach(({key,label,max},j)=>{if(r[key]==null)return;const h=(bottom-top)*r[key]/max,w=Math.min(15,step*.33),color=barColors[i?1:0][j];const bar=add('rect',{x:x+(j?1:-w-1),y:bottom-h,width:w,height:h,rx:1,fill:color,tabindex:0});chartTooltip(bar,r.period,r,metrics);});});
+  entries.forEach((r,i)=>{const x=left+(i+.5)*step;add('text',{x,y:151,transform:'rotate(-43 '+x+' 151)','text-anchor':'end','font-size':10},i?r.period:r.period==='전체 지역'?'전체':r.period.split(' ').at(-1));axes.forEach(({key,label,max},j)=>{if(r[key]==null)return;const h=(bottom-top)*r[key]/max,w=Math.min(12,step*.27),color=barColors[i?1:0][j];const bar=add('rect',{x:x+(j?1:-w-1),y:bottom-h,width:w,height:h,rx:1,fill:color,tabindex:0});chartTooltip(bar,r.period,r,metrics);});});
   const key=node('div');key.className='market-dual-key';
-  for(const [i,region] of ['시군구','법정동'].entries()){
+  for(const [i,region] of ['전체 평균','법정동'].entries()){
    const group=node('div');group.className='market-dual-legend-group';group.append(node('strong',region));
    for(const [j,[,title]] of cardMetrics.entries()){
     const metric=metricParts(title)[0].replace(/^평균 /,'');
@@ -66,7 +66,7 @@ export function bindMarket(context,copy){
    }
    key.append(group);
   }
-  const frame=node('div');frame.className='market-dual-frame';svg.style.minWidth=Math.min(width,Math.max(280,entries.length*25+105))+'px';frame.append(svg);root.append(frame,key);
+  const frame=node('div');frame.className='market-dual-frame';svg.style.minWidth=Math.max(420,entries.length*38+122)+'px';frame.append(svg);root.append(frame,key);
  }
  function trendMatrix(root,series,key,title,renderTable){
   root.append(node('h4',title));
@@ -74,7 +74,7 @@ export function bindMarket(context,copy){
   const rows=series.map(s=>[s.label,...s.rows.map(p=>formatMetric(key,p[key]))]);
   const t=renderTable(root,header,rows);t.classList.add('market-matrix','market-trend-matrix');
  }
- const groupStats=(rows,label)=>[{label,rows},...M.marketGroups(rows,'dong')];
+ const groupStats=(rows,label,qualify=new Set(rows.map(r=>r.region)).size>1)=>[{label,rows},...M.marketGroups(rows,'dong').map(g=>({...g,label:qualify?g.sample.region+' · '+g.sample.dong:g.label}))];
  function reportMatrix(root,rows,label,types,renderTable,profile,metrics){
   const targets=groupStats(rows,label);
   const keys=metrics.map(([key])=>key);
@@ -83,18 +83,15 @@ export function bindMarket(context,copy){
   for(let i=0;i<grid.length;i+=metrics.length){t.tBodies[0].rows[i].cells[0].rowSpan=metrics.length;for(let j=1;j<metrics.length;j++)t.tBodies[0].rows[i+j].deleteCell(0);}
   t.classList.add('market-matrix');
  }
- const prefs={frequency:'quarter',metric:'unit',region:''};const unselectedDongs=new Set(),selectedTypes=new Set();let comparisonSource,comparisonKind;
+ const prefs={frequency:'quarter',metric:'unit'};const unselectedDongs=new Set(),selectedTypes=new Set();let comparisonSource,comparisonKind;
  function render(){
   const c=context();settings=c.settings||settings;const profile=M.marketProfile(c.kind||'아파트',c.mode||'sale',c.lease),scopedRows=c.rows,all=profile.rows(scopedRows);
   const metrics=profile.metrics.map(([k,t])=>[k,F.metricTitle(k,t,settings)]),metricKeys=metrics.map(([key])=>key),cardMetrics=(profile.cardMetrics||metricKeys).slice(0,2).map(key=>metrics.find(([k])=>k===key)).filter(Boolean);
   if(!metricKeys.includes(prefs.metric))prefs.metric=cardMetrics[0]?.[0]||metricKeys[0];
   if(comparisonSource!==c.source||comparisonKind!==c.kind){unselectedDongs.clear();selectedTypes.clear();(c.kind==='오피스텔'?profile.bands:['59','84']).forEach(k=>selectedTypes.add(k));comparisonSource=c.source;comparisonKind=c.kind;}
-  const regions=M.marketGroups(c.rows,'city');if(!regions.some(g=>g.sample.region===prefs.region))prefs.region=regions[0]?.sample.region||'';
-  const data=all.filter(r=>r.region===prefs.region),regionLabel=prefs.region||'선택 지역',scoped=c.rows.filter(r=>r.region===prefs.region);
+  const regions=[...new Set(all.map(r=>r.region))],data=all,regionLabel=regions.length===1?regions[0]:'전체 지역',scoped=c.rows;
   panel.replaceChildren();panel.dataset.view='districts';
   const toolbar=node('div');toolbar.className='market-controls';panel.append(toolbar);
-  const add=(id,label,items)=>{const w=ctrl(id,label,items),s=w.lastChild;s.value=prefs[id];s.onchange=()=>{prefs[id]=s.value;render();};toolbar.append(w);};
-  add('region','시군구',regions.map(g=>[g.sample.region,g.label]));
   const typeChoices=node('div');typeChoices.className='market-type-choices';typeChoices.setAttribute('role','group');typeChoices.setAttribute('aria-label','종합 분석 타입');
   typeChoices.append(node('strong',c.kind==='오피스텔'?'전용면적':'타입'));
   for(const k of profile.bands){
@@ -106,7 +103,7 @@ export function bindMarket(context,copy){
   const body=node('article');body.className='market-content';panel.append(body);
   const comparisonTypes=profile.bands.filter(k=>selectedTypes.has(k));
   const selected=data.filter(r=>comparisonTypes.some(k=>profile.matches(r,k)));
-  const dongGroups=M.marketGroups(selected,'dong');
+  const dongGroups=groupStats(selected,regionLabel,regions.length>1).slice(1);
   const range=B.sourceDateRange(c.source,c.raw),from=c.filters.from||range.from,to=c.filters.to||range.to;
   const coverage=c.coverage;
   const history=rows=>M.marketPeriods(rows,prefs.frequency,from,to,coverage,metricKeys);
